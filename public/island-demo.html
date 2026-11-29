@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo Dynamic Island — Zanak Dental Care</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/assets/images/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/images/icon-180.png">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zanak">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/css/island.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#F3F1EC;color:#1c1c1e;
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    padding:calc(env(safe-area-inset-top,0px) + 56px) 20px calc(env(safe-area-inset-bottom,0px) + 24px)}
+  main{max-width:420px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 4px}
+  p{color:#555;margin:0 0 20px}
+  .grid{display:grid;gap:12px}
+  button{font:inherit;font-weight:600;padding:16px;border:0;border-radius:16px;background:#fff;
+    box-shadow:0 1px 3px rgba(0,0,0,.08);text-align:left;cursor:pointer}
+  button:active{transform:scale(.98)}
+  button small{display:block;font-weight:400;color:#777}
+  #install{background:#000;color:#fff;margin-top:20px;display:none}
+  .tip{margin-top:20px;font-size:13px;color:#777}
+</style>
+</head>
+<body>
+<main>
+  <h1>Demo Dynamic Island</h1>
+  <p>Tekan tombol, lihat pill hitam di atas layar membesar.</p>
+  <div class="grid">
+    <button data-t="success">Booking berhasil<small>centang animasi + detail</small></button>
+    <button data-t="error">Gagal terkirim<small>tanda silang merah</small></button>
+    <button data-t="loading">Mengirim… lalu berhasil<small>spinner berubah jadi centang</small></button>
+    <button data-t="queue">Giliran Anda sebentar lagi<small>info antrian, tap pill untuk detail</small></button>
+  </div>
+  <button id="install">Pasang di layar utama</button>
+  <p class="tip" id="tip"></p>
+</main>
+<script src="/js/island.js"></script>
+<script>
+(function(){
+  var D={
+    success:function(){Island.show({type:'success',title:'Booking berhasil',text:'Kamis, 4 Des · 19.30 — Scaling gigi',expanded:true})},
+    error:function(){Island.show({type:'error',title:'Gagal terkirim',text:'Periksa koneksi lalu coba lagi.',expanded:true})},
+    loading:function(){Island.show({type:'loading',title:'Mengirim…'});
+      setTimeout(function(){Island.show({type:'success',title:'Terkirim',text:'Kami akan konfirmasi lewat WhatsApp.',expanded:true})},1800)},
+    queue:function(){Island.show({type:'info',title:'Antrian No. 7',text:'2 pasien lagi sebelum Anda. Perkiraan 15 menit.',expanded:true,sticky:true,duration:8000})}
+  };
+  document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=D[b.dataset.t]});
+  var ios=/iphone|ipad/i.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  var tip=document.getElementById('tip');
+  if(ios&&!standalone)tip.textContent='iPhone: ketuk Bagikan → "Tambah ke Layar Utama", lalu buka dari ikon agar tampil layar penuh.';
+  else if(standalone)setTimeout(D.success,600);
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+  var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('install');b.style.display='block';
+    b.onclick=function(){dp.prompt();dp=null;b.style.display='none'}});
+})();
+</script>
+</body>
+</html>

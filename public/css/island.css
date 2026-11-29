@@ -1,0 +1,36 @@
+/* Dynamic Island tiruan — Zanak Dental Care
+   Ukuran istirahat meniru iPhone 15: 126 x 37. */
+.di{
+  position:fixed;left:50%;z-index:99999;
+  top:max(11px,calc(env(safe-area-inset-top,0px) - 48px));
+  width:126px;height:37px;border-radius:22px;background:#000;color:#fff;
+  transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;overflow:hidden;
+  font:500 14px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  transition:width .55s cubic-bezier(.34,1.35,.4,1),height .55s cubic-bezier(.34,1.35,.4,1),
+             border-radius .55s cubic-bezier(.34,1.35,.4,1),transform .45s cubic-bezier(.34,1.35,.4,1),opacity .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.di.is-visible{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto;cursor:pointer}
+.di.is-compact{width:190px;height:37px}
+.di.is-expanded{width:min(92vw,370px);height:84px;border-radius:40px}
+.di__row{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:0 14px;
+  opacity:0;transform:scale(.92);filter:blur(6px);transition:opacity .25s,transform .35s,filter .3s}
+.di.is-compact .di__row,.di.is-expanded .di__row{opacity:1;transform:none;filter:none;transition-delay:.12s}
+.di__icon{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.di.is-expanded .di__icon{width:44px;height:44px}
+.di__icon svg{width:62%;height:62%;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.di[data-type=success] .di__icon{background:#30d158}
+.di[data-type=error] .di__icon{background:#ff453a}
+.di[data-type=info] .di__icon{background:#0a84ff}
+.di[data-type=loading] .di__icon{background:transparent}
+.di__icon .draw{stroke-dasharray:30;stroke-dashoffset:30}
+.di.is-visible .di__icon .draw{animation:di-draw .45s .25s ease forwards}
+@keyframes di-draw{to{stroke-dashoffset:0}}
+.di__text{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.di__title{font-weight:600;font-size:15px}
+.di__sub{display:none;color:rgba(255,255,255,.62);font-size:13px;font-weight:400;white-space:normal}
+.di.is-expanded .di__sub{display:block}
+.di.is-compact .di__sub{display:none}
+.di__spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:di-spin .8s linear infinite}
+@keyframes di-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.di,.di__row{transition-duration:.01s}.di__spin{animation-duration:2s}}

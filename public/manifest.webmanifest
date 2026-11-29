@@ -1,0 +1,17 @@
+{
+  "name": "Zanak Dental Care",
+  "short_name": "Zanak",
+  "description": "Klinik gigi Payakumbuh — booking dan status antrian.",
+  "start_url": "/island-demo.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F1EC",
+  "theme_color": "#000000",
+  "lang": "id",
+  "icons": [
+    {"src": "/assets/images/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/images/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/assets/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
